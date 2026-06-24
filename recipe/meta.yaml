@@ -5,6 +5,7 @@
 {% set ver2nd = ''.join(version.split('.')[0:2]) %}
 {% set ver3nd = ''.join(version.split('.')[0:3]) %}
 {% set build_number = 10000 %}
+{% set profiler_commit = "f6ac0209c5f13599419d63a294299f9c129fbea0" %}
 
 # this makes the linter happy
 {% set channel_targets = channel_targets or 'conda-forge main' %}
@@ -85,6 +86,17 @@ source:
       - patches/0027-Backport-Tachyon-profiler-to-3.14.patch
       # Wire the expanded _remote_debugging module sources into the Windows build
       - patches/0028-Wire-_remote_debugging-module-sources-for-Windows.patch
+  # Tachyon profiler logo assets. conda-build applies patches with GNU patch, which
+  # cannot apply git binary diffs, so the two PNGs from the backport are fetched
+  # directly rather than carried as binary hunks in patch 0027.
+  - url: https://raw.githubusercontent.com/nascheme/cpython/{{ profiler_commit }}/Lib/profiling/sampling/_assets/python-logo-only.png
+    fn: python-logo-only.png
+    sha256: e3f8eab3350854c5ab8785e34a7165aba827dbd0cbba211f9235ea31607d09e1
+    folder: Lib/profiling/sampling/_assets
+  - url: https://raw.githubusercontent.com/nascheme/cpython/{{ profiler_commit }}/Lib/profiling/sampling/_assets/tachyon-logo.png
+    fn: tachyon-logo.png
+    sha256: 8c86df96319cb83a0acce82f3521aa42bdfa749a275defe1cff40da67a8fcd3b
+    folder: Lib/profiling/sampling/_assets
 
 build:
   number: {{ build_number }}
