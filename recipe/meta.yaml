@@ -4,7 +4,7 @@
 {% set ver2 = '.'.join(version.split('.')[0:2]) %}
 {% set ver2nd = ''.join(version.split('.')[0:2]) %}
 {% set ver3nd = ''.join(version.split('.')[0:3]) %}
-{% set build_number = 0 %}
+{% set build_number = 10000 %}
 
 # this makes the linter happy
 {% set channel_targets = channel_targets or 'conda-forge main' %}
@@ -80,6 +80,11 @@ source:
 {% if freethreading == "yes" %}
       - patches/0026-Set-Py_GIL_DISABLED-in-windows-to-match-unix.patch
 {% endif %}
+      # Backport the Tachyon sampling profiler (CPython 3.15) to 3.14.6
+      # https://github.com/nascheme/cpython/tree/profiler-3.14
+      - patches/0027-Backport-Tachyon-profiler-to-3.14.patch
+      # Wire the expanded _remote_debugging module sources into the Windows build
+      - patches/0028-Wire-_remote_debugging-module-sources-for-Windows.patch
 
 build:
   number: {{ build_number }}

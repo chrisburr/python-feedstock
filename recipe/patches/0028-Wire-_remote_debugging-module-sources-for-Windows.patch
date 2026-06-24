@@ -1,0 +1,56 @@
+From 0000000000000000000000000000000000000028 Mon Sep 17 00:00:00 2001
+From: conda-forge <conda-forge@localhost>
+Date: Mon, 17 Sep 2001 00:00:00 +0000
+Subject: [PATCH] Wire expanded _remote_debugging module sources for Windows
+
+The Tachyon backport (patch 0027) splits the _remote_debugging extension
+module from a single _remote_debugging_module.c into Modules/_remote_debugging/*.c
+(see Modules/Setup.stdlib.in) but does not update the Windows project files.
+Point PCbuild/_remote_debugging.vcxproj at the new sources so the module that
+Lib/profiling/ relies on is built correctly on Windows.
+---
+diff --git a/PCbuild/_remote_debugging.vcxproj b/PCbuild/_remote_debugging.vcxproj
+--- a/PCbuild/_remote_debugging.vcxproj
++++ b/PCbuild/_remote_debugging.vcxproj
+@@ -93,7 +93,16 @@
+     <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
+   </PropertyGroup>
+   <ItemGroup>
+-    <ClCompile Include="..\Modules\_remote_debugging_module.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\module.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\object_reading.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\code_objects.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\frames.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\frame_cache.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\threads.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\asyncio.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\binary_io_writer.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\binary_io_reader.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\subprocess.c" />
+   </ItemGroup>
+   <ItemGroup>
+     <ResourceCompile Include="..\PC\python_nt.rc" />
+diff --git a/PCbuild/_remote_debugging.vcxproj.filters b/PCbuild/_remote_debugging.vcxproj.filters
+--- a/PCbuild/_remote_debugging.vcxproj.filters
++++ b/PCbuild/_remote_debugging.vcxproj.filters
+@@ -9,7 +9,16 @@
+     </Filter>
+   </ItemGroup>
+   <ItemGroup>
+-    <ClCompile Include="..\Modules\_remote_debugging_module.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\module.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\object_reading.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\code_objects.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\frames.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\frame_cache.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\threads.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\asyncio.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\binary_io_writer.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\binary_io_reader.c" />
++    <ClCompile Include="..\Modules\_remote_debugging\subprocess.c" />
+   </ItemGroup>
+   <ItemGroup>
+     <ResourceCompile Include="..\PC\python_nt.rc">
+-- 
+2.43.0
+
