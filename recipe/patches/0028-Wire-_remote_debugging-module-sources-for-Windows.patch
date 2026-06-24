@@ -1,20 +1,26 @@
 From 0000000000000000000000000000000000000028 Mon Sep 17 00:00:00 2001
 From: conda-forge <conda-forge@localhost>
 Date: Mon, 17 Sep 2001 00:00:00 +0000
-Subject: [PATCH] Wire expanded _remote_debugging module sources for Windows
+Subject: [PATCH] Build the expanded _remote_debugging module on Windows
 
-The Tachyon backport (patch 0027) splits the _remote_debugging extension
-module from a single _remote_debugging_module.c into Modules/_remote_debugging/*.c
-(see Modules/Setup.stdlib.in) but does not update the Windows project files.
-Point PCbuild/_remote_debugging.vcxproj at the new sources so the module that
-Lib/profiling/ relies on is built correctly on Windows.
+The Tachyon backport splits _remote_debugging from a single module file into
+Modules/_remote_debugging/*.c (see Modules/Setup.stdlib.in) but does not update
+the Windows project files. Point PCbuild/_remote_debugging.vcxproj at the new
+sources and link ntdll.lib (threads.c uses NtQuerySystemInformation), matching
+the upstream 3.15 project file.
 ---
 diff --git a/PCbuild/_remote_debugging.vcxproj b/PCbuild/_remote_debugging.vcxproj
 --- a/PCbuild/_remote_debugging.vcxproj
 +++ b/PCbuild/_remote_debugging.vcxproj
-@@ -93,7 +93,16 @@
+@@ -92,8 +92,22 @@
+   <PropertyGroup>
      <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
    </PropertyGroup>
++  <ItemDefinitionGroup>
++    <Link>
++      <AdditionalDependencies>ntdll.lib;%(AdditionalDependencies)</AdditionalDependencies>
++    </Link>
++  </ItemDefinitionGroup>
    <ItemGroup>
 -    <ClCompile Include="..\Modules\_remote_debugging_module.c" />
 +    <ClCompile Include="..\Modules\_remote_debugging\module.c" />
