@@ -86,6 +86,8 @@ source:
       - patches/0027-Backport-Tachyon-profiler-to-3.14.patch
       # Wire the expanded _remote_debugging module sources into the Windows build
       - patches/0028-Wire-_remote_debugging-module-sources-for-Windows.patch
+      # Create the Modules/_remote_debugging build dir for out-of-tree (VPATH) builds
+      - patches/0029-Add-_remote_debugging-to-SRCDIRS-for-VPATH-builds.patch
   # Tachyon profiler logo assets. conda-build applies patches with GNU patch, which
   # cannot apply git binary diffs, so the two PNGs from the backport are fetched
   # directly rather than carried as binary hunks in patch 0027.

@@ -1,0 +1,38 @@
+From 76df2148f5c812a62f8fcb1bcc2705474b5c4aad Mon Sep 17 00:00:00 2001
+From: cf <x@x>
+Date: Wed, 24 Jun 2026 09:32:36 +0200
+Subject: [PATCH] Create Modules/_remote_debugging build dir for out-of-tree
+ builds
+
+---
+ configure    | 1 +
+ configure.ac | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/configure b/configure
+index 2088290..0bb8c29 100755
+--- a/configure
++++ b/configure
+@@ -29986,6 +29986,7 @@ SRCDIRS="\
+   Modules/_hacl \
+   Modules/_io \
+   Modules/_multiprocessing \
++  Modules/_remote_debugging \
+   Modules/_sqlite \
+   Modules/_sre \
+   Modules/_testcapi \
+diff --git a/configure.ac b/configure.ac
+index aed1494..c11f061 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -7197,6 +7197,7 @@ SRCDIRS="\
+   Modules/_hacl \
+   Modules/_io \
+   Modules/_multiprocessing \
++  Modules/_remote_debugging \
+   Modules/_sqlite \
+   Modules/_sre \
+   Modules/_testcapi \
+-- 
+2.53.0
+
